@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide Fishing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="scene" width="1280" height="800"></canvas>
+
+  <header id="hud">
+    <div class="brand">🏮 Lantern Tide Fishing</div>
+    <div class="stat" id="hud-coins">🪙 0</div>
+    <div class="stat" id="hud-catches">🐟 0 caught</div>
+    <div class="stat" id="hud-earned">Day earnings 0</div>
+    <div class="stat" id="hud-clock">06:00 · Dawn</div>
+    <div class="stat" id="hud-weather">☀ Clear</div>
+    <div class="stat" id="hud-spot">Lantern Pier</div>
+    <div id="goal-wrap" title="Day goal">
+      <div id="goal-label">Goal: earn 600 🪙 or land a legendary</div>
+      <div id="goal-bar"><div id="goal-fill"></div></div>
+    </div>
+  </header>
+
+  <div id="toast" class="hidden"></div>
+  <div id="bite-mark" class="hidden">!</div>
+
+  <section id="meter" class="hidden">
+    <div id="meter-label">Power</div>
+    <div id="meter-track">
+      <div id="meter-safe"></div>
+      <div id="meter-fill"></div>
+    </div>
+    <div id="meter-note"></div>
+  </section>
+
+  <nav id="spots">
+    <button data-spot="0">1 · Reed Shallows</button>
+    <button data-spot="1">2 · Lantern Pier</button>
+    <button data-spot="2">3 · Deep Channel</button>
+  </nav>
+
+  <nav id="actions">
+    <button id="btn-log">📖 Log (L)</button>
+    <button id="btn-shop">🛒 Shop (B)</button>
+    <button id="btn-help">? Help (H)</button>
+    <button id="btn-mute">🔊 (M)</button>
+    <button id="btn-pause">⏸ (P)</button>
+  </nav>
+
+  <div id="hint">Hold <b>SPACE</b> cast · press on plunge · hold/release fight</div>
+
+  <aside id="panel" class="hidden"></aside>
+
+  <section id="catch-card" class="hidden">
+    <div id="catch-rarity">Common</div>
+    <canvas id="catch-art" width="360" height="150"></canvas>
+    <h2 id="catch-name">Fish</h2>
+    <div id="catch-detail"></div>
+    <div id="catch-new" class="hidden">✨ New species for your log!</div>
+    <button id="catch-ok">Keep fishing (Space)</button>
+  </section>
+
+  <section id="end-screen" class="hidden">
+    <h1 id="end-title">Day's end</h1>
+    <p id="end-text"></p>
+    <div id="end-stats"></div>
+    <button id="end-restart">Fish another day (R)</button>
+  </section>
+
+  <section id="title-card">
+    <h1>🏮 Lantern Tide Fishing</h1>
+    <p>One day on the water, dawn to lantern-light. Earn <b>600 coins</b> — or land a
+       <b>legendary</b> fish — before 22:00. Read the bobber, mind the line tension,
+       and ease off when a fish runs.</p>
+    <p class="keys">Hold <b>SPACE</b> to charge · release to cast · press on the plunge to hook ·
+       hold to reel, release to ease · <b>1/2/3</b> spots · <b>B</b> shop · <b>L</b> log · <b>H</b> help</p>
+    <button id="title-start">Start fishing</button>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
